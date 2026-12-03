@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
               <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-team">Team<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
               <ul class="dd-list" id="dd-team">
                 <li><a href="index.html#team">Meet Hunt Robotics</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="stories.html#contact">Contact</a></li>
                 <li><a href="index.html#zagreb">Partners</a></li>
               </ul>
             </li>
@@ -66,23 +66,64 @@
       </div>
     </section>
 
-    <!-- Submit -->
-    <section class="section section-tint" aria-labelledby="submit-h">
+    <!-- Submit / contact -->
+    <section class="section section-tint" id="contact" aria-labelledby="submit-h">
       <div class="wrap">
         <div class="submit-panel">
           <div class="submit-text">
             <h2 id="submit-h">Submit a build report</h2>
-            <p>Built or modified a BrailleGo!? Send us a build report and we’ll publish the best ones here, with credit to you.</p>
-            <a class="btn btn-primary btn-large" id="submit-btn" href="index.html#team">Submit a build report</a>
+            <p>Built or modified a BrailleGo!? Send us a build report and we’ll publish the best ones here, with credit to you. You can also use this form for any other questions.</p>
+            <div class="submit-checklist">
+              <h3>What to include</h3>
+              <ul class="ticks">
+                <li>Link to your GitHub fork</li>
+                <li>List of changes</li>
+                <li>Links to photos of your build</li>
+              </ul>
+            </div>
           </div>
-          <div class="submit-checklist">
-            <h3>What to include</h3>
-            <ul class="ticks">
-              <li>Link to your GitHub fork</li>
-              <li>List of changes</li>
-              <li>Photos of your build</li>
-            </ul>
-          </div>
+
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="BrailleGo! website: new message">
+            <input type="hidden" name="from_name" value="BrailleGo! website">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+              <label for="cf-type">What’s it about?</label>
+              <select id="cf-type" name="Type">
+                <option>Build report</option>
+                <option>Question</option>
+                <option>School, library or charity</option>
+                <option>Press or partnership</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-fork">Link to your GitHub fork <span class="opt">(optional)</span></label>
+              <input id="cf-fork" name="GitHub fork" type="url" inputmode="url" placeholder="https://github.com/…">
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="6" required placeholder="Your list of changes, links to photos, or your question"></textarea>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="Permission to publish" value="Yes">
+              <span>You may publish my build report and photos on this site, with credit to me.</span>
+            </label>
+            <button class="btn btn-primary btn-large" type="submit">Send</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -98,7 +139,7 @@
         <div class="story-empty" id="story-empty" hidden>
           <h3>No stories yet</h3>
           <p>BrailleGo! has only just been released, so there’s nothing here yet. If you build one, yours could be the first story we publish.</p>
-          <a class="btn btn-outline" href="index.html#team">Submit a build report</a>
+          <a class="btn btn-outline" href="#contact">Submit a build report</a>
         </div>
         <noscript><p>Turn on JavaScript to see contributor stories.</p></noscript>
       </div>
@@ -136,7 +177,7 @@
           <h2>Team</h2>
           <ul>
             <li><a href="index.html#team">Meet Hunt Robotics</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="stories.html#contact">Contact</a></li>
             <li><a href="index.html#zagreb">Partners</a></li>
           </ul>
         </div>
@@ -145,6 +186,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>

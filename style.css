@@ -796,3 +796,37 @@ html { overflow-anchor: none; }
 .rnib-section .origin { margin-top: 0; }
 .btn-soon { cursor: default; opacity: .85; }
 .btn-soon:hover { background: #fff; color: var(--purple); }
+
+/* Contact / build report form */
+.submit-panel { align-items: start; }
+.submit-text .submit-checklist { margin-top: 1.25rem; }
+.contact-form { display: grid; gap: 1rem; }
+.field { display: grid; gap: .35rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field label { font-weight: 700; font-size: .98rem; }
+.field .opt { font-weight: 400; color: var(--muted); }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form input[type="url"],
+.contact-form select, .contact-form textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+  padding: .7rem .85rem; border: 1px solid #CFCFD4; border-radius: 10px; background: #fff;
+}
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,39,0,.18);
+}
+.contact-form [aria-invalid="true"] { border-color: var(--red-text); }
+.check { display: flex; gap: .6rem; align-items: flex-start; font-size: .95rem; color: var(--muted); }
+.check input { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--red-deep); flex: none; }
+.contact-form .btn { justify-self: start; }
+.contact-form .btn[disabled] { opacity: .6; cursor: wait; }
+.form-status { margin: 0; font-weight: 700; min-height: 1.5em; }
+.form-status.ok { color: #1E7A3C; }
+.form-status.err { color: var(--red-text); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-cta { margin: 0; color: var(--muted); }
+.contact-cta a { font-weight: 700; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+.contact-form .btn-primary:hover, .submit-panel .btn-primary:hover { background: var(--purple); color: #fff; }
+.contact-form.is-off .field, .contact-form.is-off .check, .contact-form.is-off .btn { opacity: .55; }
+.contact-form.is-off .form-status { color: var(--ink); font-weight: 600; }
+.form-off-links { margin: 0; font-weight: 700; }

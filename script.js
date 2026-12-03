@@ -208,6 +208,59 @@ function makeCell(ch, delayFor) {
   });
 })();
 
+// Contact form: send to Web3Forms without leaving the page
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button[type="submit"]');
+  function say(text, kind) { status.textContent = text; status.className = 'form-status' + (kind ? ' ' + kind : ''); }
+  // Until the Web3Forms key is added, show the form but keep it switched off
+  var keyField = form.querySelector('[name="access_key"]');
+  if (!keyField || keyField.value === 'WEB3FORMS_ACCESS_KEY') {
+    form.querySelectorAll('input, select, textarea, button').forEach(function (el) { el.disabled = true; });
+    form.classList.add('is-off');
+    say('This form is being set up and will be working soon. Until then, you can message Felix or Tom on LinkedIn.');
+    var li = document.createElement('p');
+    li.className = 'form-off-links';
+    li.innerHTML = '<a href="https://www.linkedin.com/in/felix-hunt-b60a7a413/" rel="noopener">Felix on LinkedIn</a> · <a href="https://www.linkedin.com/in/tom-hunt-54a1a3300/" rel="noopener">Tom on LinkedIn</a>';
+    status.after(li);
+    return;
+  }
+  form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = null;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var bad = !el.value.trim() || (el.type === 'email' && !el.checkValidity());
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !missing) missing = el;
+    });
+    var fork = form.querySelector('#cf-fork');
+    if (fork && fork.value.trim() && !fork.checkValidity()) {
+      fork.setAttribute('aria-invalid', 'true'); missing = missing || fork;
+    }
+    if (missing) {
+      say(missing.type === 'email' ? 'Enter a valid email address so we can reply.' :
+          missing === fork ? 'Enter the full link to your fork, starting with https://' :
+          'Fill in your name, email and message.', 'err');
+      missing.focus();
+      return;
+    }
+    button.disabled = true;
+    say('Sending…');
+    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.success !== false, d: d }; }); })
+      .then(function (res) {
+        if (res.ok) { form.reset(); say('Sent. Thanks, we’ll be in touch soon.', 'ok'); }
+        else { say('Your message wasn’t sent. Check your details and try again.', 'err'); }
+      })
+      .catch(function () { say('Your message wasn’t sent because there’s no connection. Try again in a moment.', 'err'); })
+      .then(function () { button.disabled = false; });
+  });
+})();
+
 // Show the organisation's name if a logo file is missing
 document.querySelectorAll('img[data-fallback]').forEach(function (img) {
   function swap() {
